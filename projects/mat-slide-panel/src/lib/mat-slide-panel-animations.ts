@@ -6,7 +6,12 @@ import {
   trigger,
   AnimationTriggerMetadata,
 } from '@angular/animations';
-import {AnimationCurves, AnimationDurations} from '@angular/material/core';
+
+// Animation constants (previously from @angular/material/core)
+const ANIMATION_DURATION_COMPLEX = '375ms';
+const ANIMATION_DURATION_EXITING = '195ms';
+const ANIMATION_CURVE_ACCELERATION = 'cubic-bezier(0.4, 0.0, 1, 1)';
+const ANIMATION_CURVE_DECELERATION = 'cubic-bezier(0.0, 0.0, 0.2, 1)';
 
 /** Animations used by the Material bottom sheet. */
 export const slideFromLeftAnimations: {
@@ -17,9 +22,9 @@ export const slideFromLeftAnimations: {
     state('void, hidden', style({transform: 'translateX(-100%)'})),
     state('visible', style({transform: 'translateY(0%)'})),
     transition('visible => void, visible => hidden',
-      animate(`${AnimationDurations.COMPLEX} ${AnimationCurves.ACCELERATION_CURVE}`)),
+      animate(`${ANIMATION_DURATION_COMPLEX} ${ANIMATION_CURVE_ACCELERATION}`)),
     transition('void => visible',
-      animate(`${AnimationDurations.EXITING} ${AnimationCurves.DECELERATION_CURVE}`)),
+      animate(`${ANIMATION_DURATION_EXITING} ${ANIMATION_CURVE_DECELERATION}`)),
   ])
 };
 
@@ -33,8 +38,8 @@ export const slideFromRightAnimations: {
     state('void, hidden', style({transform: 'translateX(100%)'})),
     state('visible', style({transform: 'translateY(0%)'})),
     transition('visible => void, visible => hidden',
-      animate(`${AnimationDurations.COMPLEX} ${AnimationCurves.ACCELERATION_CURVE}`)),
+      animate(`${ANIMATION_DURATION_COMPLEX} ${ANIMATION_CURVE_ACCELERATION}`)),
     transition('void => visible',
-      animate(`${AnimationDurations.EXITING} ${AnimationCurves.DECELERATION_CURVE}`)),
+      animate(`${ANIMATION_DURATION_EXITING} ${ANIMATION_CURVE_DECELERATION}`)),
   ])
 };
